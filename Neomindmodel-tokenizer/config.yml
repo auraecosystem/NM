@@ -1,0 +1,35 @@
+model:
+  name: NeoMind
+  version: "0.1.1"
+  architecture: decoder_only_transformer
+
+  vocab_size: 16384
+  hidden_size: 512
+  num_layers: 8
+  num_attention_heads: 8
+  intermediate_size: 2048
+  max_sequence_length: 2048
+
+  position_encoding: rope
+  attention_type: causal
+  normalization: rmsnorm
+  activation: swiglu
+  tie_word_embeddings: true
+
+tokenizer:
+  algorithm: byte_fallback_bpe
+  vocab_size: 16384
+  special_tokens:
+    pad: 0
+    unk: 1
+    bos: 2
+    eos: 3
+
+training:
+  objective: next_token_prediction
+  loss: cross_entropy
+  precision: fp32
+
+inference:
+  autoregressive: true
+  kv_cache: planned
