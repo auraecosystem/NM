@@ -1,0 +1,20 @@
+# wrangler.toml
+[[d1_databases]]
+binding = "DB"
+database_name = "aic-hook"
+database_id = "<from: wrangler d1 create aic-hook>"
+
+-- schema.sql  (wrangler d1 execute aic-hook --remote --file=schema.sql)
+CREATE TABLE IF NOT EXISTS deliveries (id TEXT PRIMARY KEY, at INTEGER NOT NULL);
+
+# wrangler.toml - plain vars
+[vars]
+RECEIVER_URL = "https://aic-hook.example.com/hook/<long-random-path>"
+GH_REPO = "owner/repo"
+GH_WORKFLOW = "aic-job-ended.yml"
+GH_REF = "main"
+AIC_MACHINE = "build-box"
+
+# secrets (never in wrangler.toml)
+wrangler secret put GITHUB_TOKEN   # fine-grained PAT, one repository, Actions: write only
+wrangler secret put AIC_API_KEY    # dedicated AI Commander key for the ownership check
